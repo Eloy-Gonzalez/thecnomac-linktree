@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Asesoras de venta Puerto Ordaz | THECNOMAC</title>
+  <style>
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      background: #fff;
+      font-family: Arial, sans-serif
+    }
+
+    /* Mobile-first: todo el layout vive en la tarjeta y siempre cabe en pantalla */
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)
+    }
+
+    .linktree {
+      --safe-x: calc(env(safe-area-inset-left) + env(safe-area-inset-right));
+      --cw: min(calc(100vw - var(--safe-x)), calc(100vh * .562735));
+      --cw: min(calc(100vw - var(--safe-x)), calc(100dvh * .562735));
+      position: relative;
+      width: 100vw;
+      width: var(--cw);
+      height: auto;
+      max-height: 100vh;
+      max-height: 100dvh;
+      aspect-ratio: 942/1674;
+      background: #fff url('images/fondo.jpg') center top/100% 100% no-repeat;
+      overflow: hidden;
+      box-shadow: none
+    }
+
+    .equipment-gallery {
+      position: absolute;
+      z-index: 4;
+      inset: 0 0 auto;
+      height: 30.2%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      padding: .3% 0 .5%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 58%, rgba(67, 178, 255, .18), transparent 46%), linear-gradient(135deg, #ffffff 0%, #edf7ff 34%, #ffffff 63%, #e8f5ff 100%);
+      border-bottom: 2px solid rgba(19, 150, 255, .28);
+      box-shadow: 0 12px 24px rgba(0, 78, 151, .12)
+    }
+
+    .equipment-photo {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-width: 0;
+      margin: 0;
+      overflow: hidden;
+      background: transparent;
+      animation: photoFloat 4.6s cubic-bezier(.4, 0, .2, 1) infinite
+    }
+
+    .equipment-photo:nth-of-type(2) {
+      animation-delay: .18s
+    }
+
+    .equipment-photo:nth-of-type(3) {
+      animation-delay: .36s
+    }
+
+    .equipment-photo:nth-of-type(4) {
+      animation-delay: .54s
+    }
+
+    .equipment-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 15%, rgba(255, 255, 255, .28) 46%, transparent 68%);
+      transform: translateX(-130%);
+      animation: photoShine 6.8s ease-in-out infinite;
+      pointer-events: none
+    }
+
+    .equipment-photo:nth-child(2)::after {
+      animation-delay: .6s
+    }
+
+    .equipment-photo:nth-child(3)::after {
+      animation-delay: 1.2s
+    }
+
+    .equipment-photo:nth-child(4)::after {
+      animation-delay: 1.8s
+    }
+
+    .equipment-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      filter: brightness(1.1) contrast(1.06) saturate(1.07);
+      transform: scale(1.06);
+      mix-blend-mode: multiply
+    }
+
+    @keyframes photoShine {
+
+      0%,
+      72%,
+      100% {
+        transform: translateX(-130%)
+      }
+
+      84% {
+        transform: translateX(130%)
+      }
+    }
+
+    @keyframes photoFloat {
+
+      0%,
+      18%,
+      100% {
+        transform: translateY(0)
+      }
+
+      9% {
+        transform: translateY(-1.1%)
+      }
+    }
+
+    .linktree::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      left: 17%;
+      top: 31%;
+      width: 66%;
+      height: 37.5%;
+      background: radial-gradient(circle at 50% 20%, rgba(215, 237, 255, .7), transparent 28%), linear-gradient(145deg, rgba(255, 255, 255, .99), rgba(248, 252, 255, .98));
+      border-radius: 5%;
+      box-shadow: 0 0 28px rgba(255, 255, 255, .96)
+    }
+
+    .linktree::before {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      left: 25%;
+      top: 68.6%;
+      width: 50%;
+      height: 11.8%;
+      background: radial-gradient(circle at 50% 45%, rgba(219, 241, 255, .7), rgba(255, 255, 255, .98) 65%);
+      border-radius: 18%;
+      box-shadow: 0 0 24px rgba(255, 255, 255, .98)
+    }
+
+    .hit {
+      position: absolute;
+      display: block;
+      border-radius: 999px;
+      text-indent: -9999px;
+      overflow: hidden;
+      outline: 0;
+      z-index: 3
+    }
+
+    .hit:focus-visible {
+      box-shadow: 0 0 0 4px rgba(0, 132, 255, .45)
+    }
+
+    .city {
+      left: 23%;
+      width: 54%;
+      height: 5.45%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: clamp(8px, calc(var(--cw) * .022), 16px);
+      padding: 0 5% 0 4%;
+      text-indent: 0;
+      color: #050505;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: clamp(14px, calc(var(--cw) * .042), 26px);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .99), rgba(235, 246, 255, .96));
+      border: 1px solid rgba(255, 255, 255, .98);
+      box-shadow: 0 10px 22px rgba(15, 67, 112, .17), inset 0 0 20px rgba(65, 164, 255, .12);
+      transition: filter .35s ease, box-shadow .35s ease;
+      animation: softBounce 4.2s cubic-bezier(.4, 0, .2, 1) infinite
+    }
+
+    .city::before {
+      content: "";
+      display: block;
+      flex: 0 0 clamp(26px, calc(var(--cw) * .085), 48px);
+      width: clamp(26px, calc(var(--cw) * .085), 48px);
+      aspect-ratio: 1;
+      background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+PHBhdGggZmlsbD0iIzA3OTdGNyIgZD0iTTEzLjYwMSAyLjMyNkE3Ljg1IDcuODUgMCAwIDAgNy45OTQgMEMzLjYyNyAwIC4wNjggMy41NTguMDY0IDcuOTI2YzAgMS4zOTkuMzY2IDIuNzYgMS4wNTcgMy45NjVMMCAxNmw0LjIwNC0xLjEwMmE3LjkgNy45IDAgMCAwIDMuNzkuOTY1aC4wMDRjNC4zNjggMCA3LjkyNi0zLjU1OCA3LjkzLTcuOTNBNy45IDcuOSAwIDAgMCAxMy42IDIuMzI2ek03Ljk5NCAxNC41MjFhNi42IDYuNiAwIDAgMS0zLjM1Ni0uOTJsLS4yNC0uMTQ0LTIuNDk0LjY1NC42NjYtMi40MzMtLjE1Ni0uMjUxYTYuNTYgNi41NiAwIDAgMS0xLjAwNy0zLjUwNWMwLTMuNjI2IDIuOTU3LTYuNTg0IDYuNTkxLTYuNTg0YTYuNTYgNi41NiAwIDAgMSA0LjY2IDEuOTMxIDYuNTYgNi41NiAwIDAgMSAxLjkyOCA0LjY2Yy0uMDA0IDMuNjM5LTIuOTYxIDYuNTkyLTYuNTkyIDYuNTkybTMuNjE1LTQuOTM0Yy0uMTk3LS4wOTktMS4xNy0uNTc4LTEuMzUzLS42NDYtLjE4Mi0uMDY1LS4zMTUtLjA5OS0uNDQ1LjA5OS0uMTMzLjE5Ny0uNTEzLjY0Ni0uNjI3Ljc3NS0uMTE0LjEzMy0uMjMyLjE0OC0uNDMuMDUtLjE5Ny0uMS0uODM2LS4zMDgtMS41OTItLjk4NS0uNTktLjUyNS0uOTg1LTEuMTc1LTEuMTAzLTEuMzcyLS4xMTQtLjE5OC0uMDExLS4zMDQuMDg4LS40MDMuMDg3LS4wODguMTk3LS4yMzIuMjk2LS4zNDYuMS0uMTE0LjEzMy0uMTk4LjE5OC0uMzMuMDY1LS4xMzQuMDM0LS4yNDgtLjAxNS0uMzQ3LS4wNS0uMDk5LS40NDUtMS4wNzYtLjYxMi0xLjQ3LS4xNi0uMzg5LS4zMjMtLjMzNS0uNDQ1LS4zNC0uMTE0LS4wMDctLjI0Ny0uMDA3LS4zOC0uMDA3YS43My43MyAwIDAgMC0uNTI5LjI0N2MtLjE4Mi4xOTgtLjY5MS42NzctLjY5MSAxLjY1NHMuNzEgMS45MTYuODEgMi4wNDljLjA5OC4xMzMgMS4zOTQgMi4xMzIgMy4zODMgMi45OTIuNDcuMjA1Ljg0LjMyNiAxLjEyOS40MTguNDc1LjE1Mi45MDQuMTI5IDEuMjQ2LjA4LjM4LS4wNTggMS4xNzEtLjQ4IDEuMzM4LS45NDMuMTY0LS40NjQuMTY0LS44Ni4xMTQtLjk0My0uMDQ5LS4wODQtLjE4Mi0uMTMzLS4zOC0uMjMyIi8+PC9zdmc+') center/90% no-repeat;
+      filter: drop-shadow(0 5px 7px rgba(0, 137, 238, .22))
+    }
+
+    .city:hover {
+      filter: brightness(1.035);
+      box-shadow: 0 14px 28px rgba(15, 67, 112, .22), inset 0 0 22px rgba(65, 164, 255, .15)
+    }
+
+    .asesora {
+      left: 6%;
+      width: 88%;
+      height: 6.4%;
+      white-space: normal;
+      font-size: clamp(13px, calc(var(--cw) * .034), 22px)
+    }
+
+    .diomedis {
+      top: 38.4%;
+      animation-delay: 0s
+    }
+
+    .alexa {
+      top: 46.8%;
+      animation-delay: .16s
+    }
+
+    .back {
+      left: 6%;
+      top: 32.2%;
+      height: 4.6%;
+      width: auto;
+      max-width: 40%;
+      display: flex;
+      align-items: center;
+      padding: 0 3.2%;
+      text-indent: 0;
+      white-space: nowrap;
+      color: rgba(46, 60, 82, .78);
+      text-decoration: none;
+      font-size: clamp(12px, calc(var(--cw) * .03), 20px);
+      font-weight: 700;
+      letter-spacing: -.01em;
+      border: 1.5px solid rgba(19, 150, 255, .32);
+      background: rgba(255, 255, 255, .92);
+      box-shadow: 0 6px 14px rgba(0, 70, 145, .16);
+      transition: filter .3s ease;
+      animation: softBounce 4.2s cubic-bezier(.4, 0, .2, 1) infinite
+    }
+
+    .back:hover {
+      filter: brightness(1.05)
+    }
+
+    .caracas {
+      top: 31.7%;
+      animation-delay: 0s
+    }
+
+    .maracay {
+      top: 38.9%;
+      animation-delay: .16s
+    }
+
+    .lecheria {
+      top: 46.1%;
+      animation-delay: .32s
+    }
+
+    .maracaibo {
+      top: 53.3%;
+      animation-delay: .48s
+    }
+
+    .puerto-ordaz {
+      top: 60.5%;
+      animation-delay: .64s
+    }
+
+    @keyframes softBounce {
+
+      0%,
+      14%,
+      100% {
+        transform: translateY(0) scale(1)
+      }
+
+      7% {
+        transform: translateY(-1.2%) scale(1.018)
+      }
+    }
+
+    .social {
+      top: 70.6%;
+      width: 11.5%;
+      height: auto;
+      aspect-ratio: 1;
+      box-shadow: 0 7px 16px rgba(0, 70, 145, .18);
+      transition: filter .35s ease;
+      animation: socialFloat 4.2s cubic-bezier(.4, 0, .2, 1) infinite
+    }
+
+    .social:hover {
+      filter: brightness(1.08)
+    }
+
+    .instagram {
+      left: 36.5%;
+      background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMTMiIHk9IjEzIiB3aWR0aD0iMzgiIGhlaWdodD0iMzgiIHJ4PSIxMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGNpcmNsZSBjeD0iNDUiIGN5PSIyMCIgcj0iMyIgZmlsbD0id2hpdGUiLz48L3N2Zz4=') center/78% no-repeat, radial-gradient(circle at 30% 105%, #ffd600 0 20%, #ff7a00 38%, #ff0169 62%, #d300c5 78%, #7638fa 100%)
+    }
+
+    .direcciones {
+      left: 52%;
+      animation-delay: .35s;
+      background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0zMiA3Yy0xMSAwLTIwIDguNy0yMCAxOS41QzEyIDQyIDMyIDU4IDMyIDU4czIwLTE2IDIwLTMxLjVDNTIgMTUuNyA0MyA3IDMyIDd6bTAgMjhhOC41IDguNSAwIDEgMSAwLTE3IDguNSA4LjUgMCAwIDEgMCAxN3oiLz48L3N2Zz4=') center/70% no-repeat, linear-gradient(145deg, #16a9ff, #007eea)
+    }
+
+    @keyframes socialFloat {
+
+      0%,
+      18%,
+      100% {
+        transform: translateY(0) scale(1)
+      }
+
+      9% {
+        transform: translateY(-4%) scale(1.035)
+      }
+    }
+
+    .brand-motion {
+      position: absolute;
+      z-index: 2;
+      left: 29%;
+      top: 80.2%;
+      width: 42%;
+      height: 15.8%;
+      border-radius: 42%;
+      pointer-events: none;
+      animation: brandPulse 4.2s ease-in-out infinite
+    }
+
+    @keyframes brandPulse {
+
+      0%,
+      18%,
+      100% {
+        transform: translateY(0) scale(1);
+        background: radial-gradient(circle, rgba(30, 158, 255, 0), transparent 68%)
+      }
+
+      9% {
+        transform: translateY(-.7%) scale(1.025);
+        background: radial-gradient(circle, rgba(30, 158, 255, .1), transparent 68%)
+      }
+    }
+
+    .footer-tagline {
+      position: absolute;
+      z-index: 5;
+      left: 5%;
+      right: 5%;
+      bottom: .5%;
+      margin: 0;
+      text-align: center;
+      color: rgba(46, 60, 82, .62);
+      font-size: clamp(9px, calc(var(--cw) * .025), 15px);
+      font-weight: 700;
+      letter-spacing: .025em;
+      text-shadow: 0 1px 4px rgba(15, 30, 55, .22)
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      .city,
+      .equipment-photo,
+      .equipment-photo::after,
+      .social,
+      .brand-motion {
+        animation: none;
+        transition: none
+      }
+    }
+
+    /* Escritorio (>= a 620px): tarjeta + sombra sobre fondo gris, siempre sin scroll */
+    @media (min-width:620px) {
+      body {
+        background: #eef2f7
+      }
+
+      .linktree {
+        --cw: min(680px, calc(100vh * .5973));
+        --cw: min(680px, calc(100dvh * .5973));
+        width: var(--cw);
+        aspect-ratio: 1000/1674;
+        max-height: none;
+        box-shadow: 0 12px 42px rgba(0, 43, 90, .16)
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="linktree" aria-label="Enlaces oficiales de THECNOMAC">
+    <section class="equipment-gallery" aria-label="Equipos reales de THECNOMAC">
+      <figure class="equipment-photo"><img src="images/equipo-1.jpg" alt="iMac exhibida en THECNOMAC"></figure>
+      <figure class="equipment-photo"><img src="images/equipo-2.jpg" alt="Laptop Dell exhibida en THECNOMAC"></figure>
+      <figure class="equipment-photo"><img src="images/equipo-3.jpg"
+          alt="Equipo de escritorio Dell exhibido en THECNOMAC"></figure>
+      <figure class="equipment-photo"><img src="images/equipo-4.jpg" alt="Equipo completo exhibido en THECNOMAC">
+      </figure>
+    </section>
+    <div class="brand-motion" aria-hidden="true"></div>
+    <p class="footer-tagline">Tecnología, atención y soluciones cerca de ti</p>
+    <a class="hit back" href="index.html" aria-label="Volver a la página principal">&larr;&nbsp;Volver</a>
+    <a class="hit city asesora diomedis" href="https://wa.me/message/V5XGN2POTV4XL1" target="_blank" rel="noopener"
+      aria-label="WhatsApp asesora de ventas Diomedis Medina">Asesora de ventas Diomedis Medina</a>
+    <a class="hit city asesora alexa" href="https://wa.me/message/Z2CUKC5VIBUSC1" target="_blank" rel="noopener"
+      aria-label="WhatsApp asesora de ventas Alexa D' Marco">Asesora de ventas Alexa D' Marco</a>
+    <!-- Sustituye # por los enlaces reales de Instagram y direcciones. -->
+    <a class="hit social instagram" href="https://www.instagram.com/thecnomacptoordaz?stkn=M3J5cjQxbTFuY2pj&amp;utm_source=qr" aria-label="Instagram de THECNOMAC">Instagram</a>
+    <a class="hit social direcciones" href="https://share.google/ibPn8t70mXU0M5RMX" aria-label="Direcciones de las tiendas THECNOMAC">Direcciones</a>
+  </main>
+</body>
+
+</html>

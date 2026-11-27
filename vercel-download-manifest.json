@@ -1,0 +1,57 @@
+{
+  "projectId": "prj_ljO3HYvoVLjWkxeKk5ElTAZPBew9",
+  "deploymentId": "dpl_4yyDpgpgv7oHXLb5pomLknKy66J4",
+  "deploymentUrl": "thecnomac-k39ltrgd4-eloygonzalezs-projects.vercel.app",
+  "deploymentCreated": 1789944043742,
+  "fileCount": 12,
+  "files": [
+    {
+      "filePath": "src/.vercelignore",
+      "mode": 33206
+    },
+    {
+      "filePath": "src/caracas.html",
+      "mode": 33206
+    },
+    {
+      "filePath": "src/images/equipo-1.jpg",
+      "mode": 33206
+    },
+    {
+      "filePath": "src/images/equipo-2.jpg",
+      "mode": 33206
+    },
+    {
+      "filePath": "src/images/equipo-3.jpg",
+      "mode": 33206
+    },
+    {
+      "filePath": "src/images/equipo-4.jpg",
+      "mode": 33206
+    },
+    {
+      "filePath": "src/images/fondo.jpg",
+      "mode": 33206
+    },
+    {
+      "filePath": "src/index.html",
+      "mode": 33206
+    },
+    {
+      "filePath": "src/lecherias.html",
+      "mode": 33206
+    },
+    {
+      "filePath": "src/maracaibo.html",
+      "mode": 33206
+    },
+    {
+      "filePath": "src/maracay.html",
+      "mode": 33206
+    },
+    {
+      "filePath": "src/puerto-ordaz.html",
+      "mode": 33206
+    }
+  ]
+}
